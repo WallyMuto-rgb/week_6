@@ -1,0 +1,141 @@
+ width: 140px;
+      height: 140px;
+      margin: 0 auto 50px;
+      border: 8px solid red;
+      border-radius: 15px;
+      animation: rotateBorder 3s infinite;
+    }
+
+    @keyframes rotateBorder {
+      0% {
+        transform: rotate(0deg);
+        border-color: red;
+      }
+
+      50% {
+        transform: rotate(180deg);
+        border-color: blue;
+      }
+
+      100% {
+        transform: rotate(360deg);
+        border-color: green;
+      }
+    }
+
+    /* Slideshow */
+    .slideshow {
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      width: 350px;
+      margin: 0 auto;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    #slideImage {
+      width: 300px;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+
+    button {
+      padding: 10px 15px;
+      margin: 5px;
+      border: none;
+      border-radius: 6px;
+      background: #333;
+      color: white;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #555;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>CSS Transitions, Keyframes, and JavaScript Slideshow</h1>
+
+  <section class="card-container">
+    <div class="card">
+      <h2>Card One</h2>
+      <p>This card moves upward using translateY and grows with scale.</p>
+    </div>
+
+    <div class="card">
+      <h2>Card Two</h2>
+      <p>The transition duration is 0.3s for smooth animation.</p>
+    </div>
+
+    <div class="card">
+      <h2>Card Three</h2>
+      <p>The shadow becomes stronger to create elevation.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Keyframe Animation</h2>
+    <div class="animated-box"></div>
+  </section>
+
+  <section class="slideshow">
+    <h2>5-Image Slideshow</h2>
+
+    <img id="slideImage" src="https://picsum.photos/id/1015/300/200" alt="Slideshow image">
+
+    <br>
+
+    <button onclick="previousSlide()">Previous</button>
+    <button onclick="nextSlide()">Next</button>
+  </section>
+
+  <script>
+    // String collection representing 5 graphical assets
+    const images = [
+      "https://picsum.photos/id/1015/300/200",
+      "https://picsum.photos/id/1025/300/200",
+      "https://picsum.photos/id/1035/300/200",
+      "https://picsum.photos/id/1045/300/200",
+      "https://picsum.photos/id/1055/300/200"
+    ];
+
+    // State index
+    let currentIndex = 0;
+
+    // Element capture pointer using structural ID
+    const slideImage = document.getElementById("slideImage");
+
+    function showSlide() {
+      slideImage.src = images[currentIndex];
+    }
+
+    function nextSlide() {
+      currentIndex++;
+
+      // Wrap around: going past index 4 returns to 0
+      if (currentIndex > images.length - 1) {
+        currentIndex = 0;
+      }
+
+      showSlide();
+    }
+
+    function previousSlide() {
+      currentIndex--;
+
+      // Wrap around: going below index 0 returns to 4
+      if (currentIndex < 0) {
+        currentIndex = images.length - 1;
+      }
+
+      showSlide();
+    }
+  </script>
+
+</body>
+</html>
